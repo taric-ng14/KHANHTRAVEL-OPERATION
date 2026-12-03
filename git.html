@@ -350,13 +350,13 @@ SEC.est={arr:'est',one:'dòng dịch vụ',add:'+ Thêm dịch vụ / chi phí',
 SEC.bk={arr:'bk',one:'booking dịch vụ',add:'+ Tạo booking dịch vụ',pdf:1,hint:'Tách riêng dự toán và đặt dịch vụ thực tế: dịch vụ nào mới dự kiến, đã xác nhận hay đã sử dụng. Thành tiền = Số lượng × Giá đã xác nhận × Hệ số.',
  def:t=>({st:'Yêu cầu báo giá',factor:1,paid:0,qty:1}),mk:(r,t)=>{r.code=nid(t,'bk','BK-',4)},
  cols:[{k:'code',l:'Mã đặt dịch vụ',c:r=>r.code,list:1},{k:'supplier',l:'Nhà cung cấp',t:'t',req:1,list:1},{k:'contact',l:'Người liên hệ',t:'t'},{k:'tel',l:'Điện thoại',t:'t'},{k:'email',l:'Email',t:'t'},
- {k:'svc',l:'Dịch vụ đã đặt',t:'s',o:t=>allLines(t).map(l=>l.name),blank:1,list:1},{k:'qty',l:'Số lượng đặt',t:'n',req:1,list:1},{k:'per',l:'Số khách / phòng',t:'n',list:1,help:'Chỉ nhập với booking phòng khách sạn'},
+ {k:'svc',l:'Dịch vụ đã đặt',t:'s',o:t=>allLines(t).map(l=>l.name),blank:1,list:1},{k:'qty',l:'Số lượng đặt',t:'n',req:1,list:1},
  {k:'from',l:'Ngày nhận / sử dụng',t:'d',req:1},{k:'to',l:'Ngày trả / kết thúc',t:'d'},{k:'_p',l:'Thời gian',list:1,c:r=>dmy(r.from)+(r.to&&r.to!==r.from?' – '+dmy(r.to):'')},
  {k:'conf',l:'Mã xác nhận đặt chỗ',t:'t',list:1},{k:'price',l:'Giá đã xác nhận (đơn giá, VNĐ)',t:'m',req:1},{k:'factor',l:'Hệ số / số đêm',t:'n',req:1},
  {k:'_a',l:'Thành tiền',list:1,num:1,c:r=>vnd(bkAmt(r))},{k:'paid',l:'Đã thanh toán (VNĐ)',t:'m',list:1},{k:'_b',l:'Còn lại',list:1,num:1,c:r=>vnd(bkBal(r))},
  {k:'due',l:'Hạn đặt cọc / thanh toán',t:'d',list:1},{k:'st',l:'Trạng thái đặt chỗ',t:'s',o:()=>BK_ST,req:1,list:1,html:pill(BK_CLS)},{k:'docs',l:'Tệp đính kèm (báo giá, hợp đồng, xác nhận)',t:'t'},{k:'note',l:'Ghi chú (chính sách hủy, phụ thu)',t:'a'}],
  val:r=>r.to&&r.to<r.from?'Ngày trả phải sau hoặc bằng ngày nhận.':num(r.paid)>num(r.qty)*num(r.price)*(num(r.factor)||1)?'Số tiền đã thanh toán lớn hơn thành tiền.':'',
- foot:t=>{const a=t.bk.filter(b=>b.st!=='Hủy');return `<tr class="foot-t"><td colspan="7">Tổng (không tính booking đã hủy)</td><td class="num">${vnd(a.reduce((s,b)=>s+bkAmt(b),0))}</td><td class="num">${vnd(a.reduce((s,b)=>s+num(b.paid),0))}</td><td class="num">${vnd(a.reduce((s,b)=>s+bkBal(b),0))}</td><td colspan="3"></td></tr>`}};
+ foot:t=>{const a=t.bk.filter(b=>b.st!=='Hủy');return `<tr class="foot-t"><td colspan="6">Tổng (không tính booking đã hủy)</td><td class="num">${vnd(a.reduce((s,b)=>s+bkAmt(b),0))}</td><td class="num">${vnd(a.reduce((s,b)=>s+num(b.paid),0))}</td><td class="num">${vnd(a.reduce((s,b)=>s+bkBal(b),0))}</td><td colspan="3"></td></tr>`}};
 const hAmt=h=>Math.max(0,num(h.rooms)-num(h.foc))*num(h.rate)*(nightsOf(h.in,h.out)||1);
 SEC.hotel={arr:'hotel',one:'khách sạn / loại phòng',add:'+ Thêm khách sạn / loại phòng',def:()=>({star:'4 sao',type:'Twin',per:2,inT:'14:00',vat:8,vi:true,foc:0,st:'Chưa đặt'}),
  hint:'Mỗi loại phòng một dòng. Số đêm và thành tiền tự tính, đồng thời đưa vào Dự toán.',
@@ -506,7 +506,7 @@ function tourView(){
  else if(sub==='staff')h+=secView('staff',t,{title:'Nhân sự và phân công'});
  else if(sub==='itin')h+=secView('itin',t,{title:'Lịch trình chi tiết',extra:'<button class="btn ghost" onclick="itinSort()">Sắp xếp theo ngày và giờ</button>'});
  else if(sub==='est')h+=secView('est',t,{title:'Dự toán dịch vụ và chi phí',extra:'<button class="btn ghost" onclick="estExport(\'pdf\')">Xuất dự toán PDF</button><button class="btn ghost" onclick="estExport(\'xlsx\')">Xuất dự toán Excel</button>'});
- else if(sub==='bk')h+=secView('bk',t,{title:'Đặt dịch vụ và nhà cung cấp',extra:t.bk.some(b=>b.st!=='Hủy')?'<button class="btn ghost" onclick="bkPdfAll()">Xuất PXN hàng loạt (1 file PDF)</button>':''});
+ else if(sub==='bk')h+=secView('bk',t,{title:'Đặt dịch vụ và nhà cung cấp'});
  else if(sub==='hotel'){const gs=t.guest,placed=gs.filter(x=>x.room).length;
   h+=secView('hotel',t,{title:'Khách sạn và loại phòng'})+'<div style="height:18px"></div>'+secView('guest',t,{title:'Danh sách khách và rooming list',extra:'<button class="btn ghost" onclick="guestBulk()">Thêm nhiều khách</button><button class="btn ghost" onclick="rmTemplate()">Tải file mẫu</button><button class="btn ghost" onclick="rmImport()">Import rooming list</button><button class="btn ghost" onclick="rmExport()">Xuất rooming list</button>'});
   h+=`<p class="hint">Đã nhập ${gs.length}/${guests(t)} khách, đã xếp phòng ${placed}.</p>`}
@@ -622,20 +622,14 @@ async function saveFile(name,buf){
  if(dl)return dl.save({filename:name,data:buf});
  const u=URL.createObjectURL(new Blob([buf],{type:/\.xlsx$/i.test(name)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/pdf'})),a=document.createElement('a');
  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-const bkSpec=(t,b)=>({title:'Phiếu xác nhận đặt dịch vụ '+b.code+' - '+t.code,head:'PHIẾU XÁC NHẬN ĐẶT DỊCH VỤ',sub:'Service Booking Confirmation',code:b.code,
- rows:[['Mã đoàn',t.code,1],['Tên tour',t.name],['Nhà cung cấp',b.supplier,1],['Người liên hệ',b.contact||'–'],['Điện thoại',b.tel||'–'],['Email',b.email||'–'],['Dịch vụ đã đặt',b.svc||'–',1],['Số lượng',String(num(b.qty))+(num(b.per)?' · '+num(b.per)+' khách / phòng':'')],['Ngày nhận / sử dụng',dmy(b.from)],['Ngày trả / kết thúc',dmy(b.to||b.from)],['Mã xác nhận đặt chỗ',b.conf||'–',1],['Giá đã xác nhận',vnd(b.price)+' × hệ số '+(b.factor===''||b.factor==null?1:b.factor)],['Thành tiền',vnd(bkAmt(b)),1],['Hạn đặt cọc / thanh toán',dmy(b.due)],['Tổng số khách',guests(t)+' (ADL '+t.adl+', CHD '+t.chd+', INF '+t.inf+')'],['Trưởng đoàn',t.rep?t.rep+(t.repTel?' · '+t.repTel:''):'–']],
- blocks:b.note?[['Ghi chú (chính sách hủy, phụ thu)',b.note]]:[],note:'Phiếu được xuất ngày '+dmy(today())+'. Vui lòng liên hệ KHANHTRAVEL khi có thay đổi.'});
 async function bkPdf(id,tid){
  const t=T.find(x=>x.id===(tid||cur)),b=t.bk.find(x=>x.id===id);
  try{
+  const sp={title:'Phiếu xác nhận đặt dịch vụ '+b.code+' - '+t.code,head:'PHIẾU XÁC NHẬN ĐẶT DỊCH VỤ',sub:'Service Booking Confirmation',code:b.code,
+   rows:[['Mã đoàn',t.code,1],['Tên tour',t.name],['Nhà cung cấp',b.supplier,1],['Người liên hệ',b.contact||'–'],['Điện thoại',b.tel||'–'],['Email',b.email||'–'],['Dịch vụ đã đặt',b.svc||'–',1],['Số lượng',String(num(b.qty))],['Ngày nhận / sử dụng',dmy(b.from)],['Ngày trả / kết thúc',dmy(b.to||b.from)],['Mã xác nhận đặt chỗ',b.conf||'–',1],['Giá đã xác nhận',vnd(b.price)+' × hệ số '+(b.factor===''||b.factor==null?1:b.factor)],['Thành tiền',vnd(bkAmt(b)),1],['Hạn đặt cọc / thanh toán',dmy(b.due)],['Tổng số khách',guests(t)+' (ADL '+t.adl+', CHD '+t.chd+', INF '+t.inf+')'],['Trưởng đoàn',t.rep?t.rep+(t.repTel?' · '+t.repTel:''):'–']],
+   blocks:b.note?[['Ghi chú (chính sách hủy, phụ thu)',b.note]]:[],note:'Phiếu được xuất ngày '+dmy(today())+'. Vui lòng liên hệ KHANHTRAVEL khi có thay đổi.'};
   const nm='[CF] - '+clean(t.code)+' - '+clean(b.supplier)+(b.from?' - '+dm(b.from)+' '+dm(b.to||b.from):'')+'.pdf';
-  await saveFile(nm,buildDoc(bkSpec(t,b)).buffer);toast('Đã tải phiếu xác nhận');
- }catch(e){console.error(e);if(!e||e.code!=='declined')toast('Không tạo được PDF, vui lòng thử lại')}}
-async function bkPdfAll(){
- const t=tour(),L=t.bk.filter(b=>b.st!=='Hủy');if(!L.length)return toast('Chưa có booking để xuất');
- try{
-  const sp=L.map(b=>bkSpec(t,b));sp[0]={...sp[0],title:'Phiếu xác nhận đặt dịch vụ - '+t.code};
-  await saveFile('[CF] - '+clean(t.code)+' - '+L.length+' phieu.pdf',buildDoc(sp).buffer);toast('Đã xuất '+L.length+' phiếu xác nhận trong 1 file PDF');
+  await saveFile(nm,buildDoc(sp).buffer);toast('Đã tải phiếu xác nhận');
  }catch(e){console.error(e);if(!e||e.code!=='declined')toast('Không tạo được PDF, vui lòng thử lại')}}
 
 /* ---------- khởi động ---------- */
@@ -1202,8 +1196,7 @@ function wrap(f,text,sz,mw){
   });
   L.push(cur)});
  return L}
-function buildDoc(spIn){
- const SPS=[].concat(spIn);
+function buildDoc(sp){
  const {r:FR,b:FB}=fonts(),W=595.28,H=841.89,M=40,CW=W-2*M,BOT=H-100;
  const pages=[];let ops,y;
  const col=c=>[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255).toFixed(3)).join(' ');
@@ -1214,7 +1207,6 @@ function buildDoc(spIn){
  const txt=(f,s,sz,c,x,t)=>{if(!String(s).length)return;const id=f===FB?'F2':'F1';
   ops.push(`BT /${id} ${sz} Tf ${col(c)} rg ${n2(x)} ${n2(H-t-sz*.82)} Td <${glyphs(f,s).map(g=>g[0].toString(16).padStart(4,'0')).join('')}> Tj ET`)};
  const ctr=(f,s,sz,c,t,x0=M,w=CW)=>txt(f,s,sz,c,x0+(w-tw(f,s,sz))/2,t);
- SPS.forEach(sp=>{
  newPage();
  const lh0=46,lw0=lh0*PA.logo.w/PA.logo.h;
  ops.push(`q ${n2(lw0)} 0 0 ${lh0} ${n2(M)} ${n2(H-M-lh0)} cm /Im1 Do Q`);
@@ -1268,7 +1260,6 @@ function buildDoc(spIn){
  ctr(FB,CO.name,9.5,'#1b2a30',H-76);
  ctr(FR,'Địa chỉ: '+CO.addr,8.5,'#5d727a',H-62);
  ctr(FR,'Điện thoại: '+CO.tel+' · Fax: '+CO.fax,8.5,'#5d727a',H-49);
- });
  
 // ---- assemble PDF objects
  const objs=[null,null,null],enc=new TextEncoder();
@@ -1290,7 +1281,7 @@ function buildDoc(spIn){
  const kids=pages.map(p=>{const c=add('<< >>',enc.encode(p.join('\n')));
   return add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> /XObject << /Im1 ${im} 0 R >> >> /Contents ${c} 0 R >>`)});
  const u16=s=>'FEFF'+[...s].map(ch=>ch.codePointAt(0).toString(16).padStart(4,'0')).join('');
- const info=add(`<< /Title <${u16(SPS[0].title)}> /Producer (KHANHTRAVEL GIT Operation) >>`);
+ const info=add(`<< /Title <${u16(sp.title)}> /Producer (KHANHTRAVEL GIT Operation) >>`);
  objs[1]={d:'<< /Type /Catalog /Pages 2 0 R >>'};
  objs[2]={d:`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`};
  const parts=[],offs=[];let len=0;

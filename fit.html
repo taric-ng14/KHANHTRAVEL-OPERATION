@@ -173,7 +173,7 @@ pT:'Thanh toán',pHist:'Lịch sử thanh toán',pNone:'Chưa có khoản thanh 
 vTitle:'PHIẾU XÁC NHẬN ĐẶT PHÒNG',vSub:'Hotel Booking Confirmation',vModal:'Phiếu xác nhận',vHotel:'Tên khách sạn',vAddr:'Địa chỉ',vTel:'Số điện thoại',vGuest:'Tên khách',vCi:'Check-in (CI)',vCo:'Check-out (CO)',vGuests:'Số lượng khách',vRooms:'Số lượng phòng',vType:'Hạng phòng',vBed:'Loại phòng',vInc:'Dịch vụ bao gồm',vNone:'Không bao gồm',vBd:'Ngày đặt dịch vụ',vNote:'Vui lòng xuất trình phiếu này khi nhận phòng.',vIssued:'Ngày xuất phiếu',
 dl:'Tải phiếu PDF',dling:'Đang tạo PDF…',dlNo:'Môi trường này chưa hỗ trợ tải file',dlOk:'Đã tải phiếu xác nhận',dlErr:'Không tạo được PDF, vui lòng thử lại',
 fAddrL:'Địa chỉ',fTelL:'Điện thoại',fFaxL:'Fax',
-fDep:'Đặt cọc (nếu có, VNĐ)',vDep:'Đặt cọc',fNote:'Ghi chú',createP:'+ Tạo Party',mNewP:'Tạo Party',mEditP:'Sửa Party',secR:'Danh sách phòng (mỗi phòng tối đa 3 khách, có lịch CI/CO riêng)',eRoomD:n=>'Phòng '+n+': ngày check-out phải sau ngày check-in.',addRoom:'+ Thêm phòng',roomN:n=>'Phòng '+n,guestK:k=>'Khách '+k,delRoom:'Xóa phòng',eRoom:'Mỗi phòng cần hạng phòng, ngày CI/CO và ít nhất 1 tên khách.',dupBtn:'Nhân bản',mDup:'Nhân bản đặt dịch vụ',guestsN:n=>n+' khách',vRoomNo:'Phòng trong Party',vDepP:'Đặt cọc (cả Party)',dlAll:n=>'Tải tất cả ('+n+' phiếu)',due:'Hạn thanh toán',dueSet:'Lưu hạn',dueSaved:'Đã lưu hạn thanh toán',bell:'Thông báo',cal:'Lịch',noNotes:'Không có thông báo nào.',view:'Xem booking',vatOk:'Đã nhận hóa đơn VAT',vatSaved:'Đã ghi nhận hóa đơn VAT',popT:'Nhắc việc cần xử lý',evCi:'Check-in',evCo:'Check-out',evDue:'Hạn thanh toán',noEv:'Không có sự kiện trong ngày này.',
+fDep:'Đặt cọc (nếu có, VNĐ)',vDep:'Đặt cọc',fNote:'Ghi chú',createP:'+ Tạo Party',mNewP:'Tạo Party',mEditP:'Sửa Party',secR:'Danh sách phòng (mỗi phòng tối đa 3 khách, có lịch CI/CO riêng)',eRoomD:n=>'Phòng '+n+': ngày check-out phải sau ngày check-in.',addRoom:'+ Thêm phòng',roomN:n=>'Phòng '+n,guestK:k=>'Khách '+k,delRoom:'Xóa phòng',eRoom:'Mỗi phòng cần hạng phòng, ngày CI/CO và ít nhất 1 tên khách.',dupBtn:'Nhân bản',fPax:'Số khách trong phòng',mDup:'Nhân bản đặt dịch vụ',guestsN:n=>n+' khách',vRoomNo:'Phòng trong Party',vDepP:'Đặt cọc (cả Party)',dlAll:n=>'Tải tất cả ('+n+' phiếu, 1 file PDF)',due:'Hạn thanh toán',dueSet:'Lưu hạn',dueSaved:'Đã lưu hạn thanh toán',bell:'Thông báo',cal:'Lịch',noNotes:'Không có thông báo nào.',view:'Xem booking',vatOk:'Đã nhận hóa đơn VAT',vatSaved:'Đã ghi nhận hóa đơn VAT',popT:'Nhắc việc cần xử lý',evCi:'Check-in',evCo:'Check-out',evDue:'Hạn thanh toán',noEv:'Không có sự kiện trong ngày này.',
 nVat0:(c,h)=>`Hôm nay là ngày CO của booking <b>${c}</b>. Yêu cầu nhà cung cấp <b>${h}</b> xuất hóa đơn VAT.`,
 nVatN:(c,h,n)=>`Booking <b>${c}</b> đã CO ${n} ngày, chưa ghi nhận hóa đơn VAT. Yêu cầu nhà cung cấp <b>${h}</b> xuất hóa đơn VAT.`,
 nDueO:(c,h,n,m)=>`Booking <b>${c}</b> (${h}) đã quá hạn thanh toán ${n} ngày. Còn lại: <b>${m}</b>.`,
@@ -191,7 +191,7 @@ pT:'Payment',pHist:'Payment history',pNone:'No payments recorded.',pNew:'Record 
 vTitle:'HOTEL BOOKING CONFIRMATION',vSub:'Phiếu xác nhận đặt phòng',vModal:'Confirmation voucher',vHotel:'Hotel name',vAddr:'Address',vTel:'Phone',vGuest:'Guest name',vCi:'Check-in (CI)',vCo:'Check-out (CO)',vGuests:'Number of guests',vRooms:'Number of rooms',vType:'Room category',vBed:'Room type',vInc:'Inclusions',vNone:'Not included',vBd:'Booking date',vNote:'Please present this voucher at check-in.',vIssued:'Issued on',
 dl:'Download PDF voucher',dling:'Creating PDF…',dlNo:'File download is not available in this environment',dlOk:'Voucher downloaded',dlErr:'Could not create the PDF, please try again',
 fAddrL:'Address',fTelL:'Tel',fFaxL:'Fax',
-fDep:'Deposit (if any, VND)',vDep:'Deposit',fNote:'Notes',createP:'+ New Party',mNewP:'New Party',mEditP:'Edit Party',secR:'Rooms (up to 3 guests per room, each with its own CI/CO)',eRoomD:n=>'Room '+n+': check-out must be after check-in.',addRoom:'+ Add room',roomN:n=>'Room '+n,guestK:k=>'Guest '+k,delRoom:'Remove room',eRoom:'Each room needs a room category, CI/CO dates and at least 1 guest name.',dupBtn:'Duplicate',mDup:'Duplicate booking',guestsN:n=>n+(n>1?' guests':' guest'),vRoomNo:'Party room',vDepP:'Deposit (whole party)',dlAll:n=>'Download all ('+n+' vouchers)',due:'Payment due date',dueSet:'Save due date',dueSaved:'Due date saved',bell:'Notifications',cal:'Calendar',noNotes:'No notifications.',view:'View booking',vatOk:'VAT invoice received',vatSaved:'VAT invoice recorded',popT:'Action required',evCi:'Check-in',evCo:'Check-out',evDue:'Payment due',noEv:'No events on this day.',
+fDep:'Deposit (if any, VND)',vDep:'Deposit',fNote:'Notes',createP:'+ New Party',mNewP:'New Party',mEditP:'Edit Party',secR:'Rooms (up to 3 guests per room, each with its own CI/CO)',eRoomD:n=>'Room '+n+': check-out must be after check-in.',addRoom:'+ Add room',roomN:n=>'Room '+n,guestK:k=>'Guest '+k,delRoom:'Remove room',eRoom:'Each room needs a room category, CI/CO dates and at least 1 guest name.',dupBtn:'Duplicate',fPax:'Guests in room',mDup:'Duplicate booking',guestsN:n=>n+(n>1?' guests':' guest'),vRoomNo:'Party room',vDepP:'Deposit (whole party)',dlAll:n=>'Download all ('+n+' vouchers, 1 PDF file)',due:'Payment due date',dueSet:'Save due date',dueSaved:'Due date saved',bell:'Notifications',cal:'Calendar',noNotes:'No notifications.',view:'View booking',vatOk:'VAT invoice received',vatSaved:'VAT invoice recorded',popT:'Action required',evCi:'Check-in',evCo:'Check-out',evDue:'Payment due',noEv:'No events on this day.',
 nVat0:(c,h)=>`Today is the CO date of booking <b>${c}</b>. Please ask the supplier <b>${h}</b> to issue the VAT invoice.`,
 nVatN:(c,h,n)=>`Booking <b>${c}</b> checked out ${n} day(s) ago and no VAT invoice is recorded. Please ask the supplier <b>${h}</b> to issue the VAT invoice.`,
 nDueO:(c,h,n,m)=>`Booking <b>${c}</b> (${h}) is ${n} day(s) past its payment due date. Balance: <b>${m}</b>.`,
@@ -260,7 +260,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close_()});
 const fld=(l,id,v,t='text',x='')=>`<div class="f"><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${x}></div>`;
 const xb=()=>`<button class="x" onclick="close_()" aria-label="${esc(tr('close'))}">×</button>`;
 let fr=[],fParty=false;
-const newRoom=(p)=>({type:'',bed:'Double',ci:p?p.ci:'',ciT:p?p.ciT:'14:00',co:p?p.co:'',coT:p?p.coT:'12:00',guests:['','','']});
+const newRoom=(p)=>({type:'',bed:'Double',pax:'',ci:p?p.ci:'',ciT:p?p.ciT:'14:00',co:p?p.co:'',coT:p?p.coT:'12:00',guests:['','','']});
 function roomsHtml(){return fr.map((r,i)=>{const L=k=>esc(tr('roomN',i+1)+' - '+k);return `<div class="rc"><div class="rh"><b>${tr('roomN',i+1)}</b>${fr.length>1?`<button class="btn sm red" type="button" onclick="rmRoom(${i})">${tr('delRoom')}</button>`:''}</div>
  <div class="g2"><div class="f"><label>${tr('fType')}</label><input value="${esc(r.type)}" aria-label="${L(tr('fType'))}" oninput="rI(${i},'type',this.value)"></div>
  <div class="f"><label>${tr('fBed')}</label><select aria-label="${L(tr('fBed'))}" onchange="rI(${i},'bed',this.value)">${BEDS.map(x=>`<option ${x===r.bed?'selected':''}>${x}</option>`).join('')}</select></div>
@@ -269,7 +269,7 @@ function roomsHtml(){return fr.map((r,i)=>{const L=k=>esc(tr('roomN',i+1)+' - '+
  <div class="f"><label>${tr('fCiT')}</label><input type="time" value="${esc(r.ciT)}" aria-label="${L(tr('fCiT'))}" oninput="rI(${i},'ciT',this.value)"></div>
  <div class="f"><label>${tr('fCo')}</label><input type="date" value="${esc(r.co)}" aria-label="${L(tr('fCo'))}" oninput="rI(${i},'co',this.value)"></div>
  <div class="f"><label>${tr('fCoT')}</label><input type="time" value="${esc(r.coT)}" aria-label="${L(tr('fCoT'))}" oninput="rI(${i},'coT',this.value)"></div></div>
- <div class="g2" style="margin-top:8px">${[0,1,2].map(k=>`<div class="f"><label>${tr('guestK',k+1)}${k===0?' *':''}</label><input value="${esc(r.guests[k])}" aria-label="${L(tr('guestK',k+1))}" oninput="rG(${i},${k},this.value)"></div>`).join('')}</div></div>`}).join('')+`<button class="btn ghost" type="button" onclick="addRoom()">${tr('addRoom')}</button>`}
+ <div class="g2" style="margin-top:8px"><div class="f"><label>${tr('fPax')}</label><input type="number" min="1" value="${esc(r.pax)}" aria-label="${L(tr('fPax'))}" oninput="rI(${i},'pax',this.value)"></div>${[0,1,2].map(k=>`<div class="f"><label>${tr('guestK',k+1)}${k===0?' *':''}</label><input value="${esc(r.guests[k])}" aria-label="${L(tr('guestK',k+1))}" oninput="rG(${i},${k},this.value)"></div>`).join('')}</div></div>`}).join('')+`<button class="btn ghost" type="button" onclick="addRoom()">${tr('addRoom')}</button>`}
 const rI=(i,k,v)=>{fr[i][k]=v},rG=(i,k,v)=>{fr[i].guests[k]=v};
 const redrawRooms=()=>{$('rooms').innerHTML=roomsHtml()};
 function addRoom(){fr.push(newRoom(fr[fr.length-1]));redrawRooms()}
@@ -278,7 +278,7 @@ const newCode=()=>'KT-'+today().slice(2).replace(/-/g,'')+'-'+String(S.length+1)
 function edit(id,asParty,dup){
  const src=S.find(x=>x.id===id),b=src?(dup?{...src,code:newCode(),bd:today()}:src):{bd:today(),hotel:'',addr:'',tel:'',code:newCode(),guest:'',ci:'',ciT:'14:00',co:'',coT:'12:00',bed:'Double',adults:2,kids:0,rooms:1,type:'',price:'',due:'',dep:'',note:lang==='vi'?'Quý khách vui lòng mang theo giấy tờ tùy thân (CCCD/Hộ chiếu) khi nhận phòng.':'Please bring your ID (national ID card/passport) when checking in.',vat:true,bf:true,pol:tr('pol'),party:false,rl:null};
  fParty=!!(b.party||asParty);
- fr=fParty?(b.party&&b.rl?b.rl.map(r=>({type:r.type,bed:r.bed,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:[...r.guests,'','',''].slice(0,3)})):[newRoom()]):[];
+ fr=fParty?(b.party&&b.rl?b.rl.map(r=>({type:r.type,bed:r.bed,pax:r.pax||'',ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:[...r.guests,'','',''].slice(0,3)})):[newRoom()]):[];
  const dates=fParty?'':`${fld(tr('fCi'),'f_ci',b.ci,'date')}${fld(tr('fCiT'),'f_ciT',b.ciT,'time')}${fld(tr('fCo'),'f_co',b.co,'date')}${fld(tr('fCoT'),'f_coT',b.coT,'time')}`;
  const single=fParty?'':`<div class="g2" style="margin-top:12px">${fld(tr('fGuest'),'f_guest',b.guest)}${fld(tr('fAd'),'f_ad',b.adults,'number','min="1"')}${fld(tr('fKd'),'f_kd',b.kids,'number','min="0"')}${fld(tr('fRm'),'f_rm',b.rooms,'number','min="1"')}<div class="f"><label for="f_bed">${tr('fBed')}</label><select id="f_bed">${BEDS.map(x=>`<option ${x===(b.bed||'Double')?'selected':''}>${x}</option>`).join('')}</select></div>${fld(tr('fType'),'f_type',b.type)}</div>`;
  open_(`<div class="mh"><h2>${dup?tr('mDup'):fParty?(id?tr('mEditP'):tr('mNewP')):(id?tr('mEdit'):tr('mNew'))}</h2>${xb()}</div><div class="mb">
@@ -295,12 +295,13 @@ function submit(id){
  const b={id:id||Date.now(),bd:v('bd'),hotel:v('hotel'),addr:v('addr'),tel:v('tel'),code:v('code'),due:v('due'),dep:Math.max(0,+v('dep')||0),vat:$('f_vat').checked,bf:$('f_bf').checked,pol:$('f_pol').value.trim(),note:$('f_note').value.trim(),price:+v('price'),pays:[],party,rl:null};
  if(!b.bd||!b.hotel||!b.code||v('price')===''||!(b.price>=0))return $('err').textContent=tr('eReq');
  if(party){
-  const rl=fr.map(r=>({type:String(r.type).trim(),bed:r.bed,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:r.guests.map(g=>g.trim()).filter(Boolean)}));
+  const rl=fr.map(r=>({type:String(r.type).trim(),bed:r.bed,pax:r.pax,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:r.guests.map(g=>g.trim()).filter(Boolean)}));
+  rl.forEach(r=>{r.pax=Math.max(1,+r.pax||r.guests.length)});
   if(!rl.length||rl.some(r=>!r.type||!r.guests.length||!r.ci||!r.co))return $('err').textContent=tr('eRoom');
   const bad=rl.findIndex(r=>r.co<=r.ci);if(bad>=0)return $('err').textContent=tr('eRoomD',bad+1);
   b.rl=rl;
   const f=b.rl.reduce((m,r)=>r.ci<m.ci?r:m),l=b.rl.reduce((m,r)=>r.co>m.co?r:m);
-  Object.assign(b,{ci:f.ci,ciT:f.ciT,co:l.co,coT:l.coT,guest:b.rl[0].guests[0],rooms:b.rl.length,adults:b.rl.reduce((x,r)=>x+r.guests.length,0),kids:0,type:b.rl[0].type,bed:b.rl[0].bed});
+  Object.assign(b,{ci:f.ci,ciT:f.ciT,co:l.co,coT:l.coT,guest:b.rl[0].guests[0],rooms:b.rl.length,adults:b.rl.reduce((x,r)=>x+r.pax,0),kids:0,type:b.rl[0].type,bed:b.rl[0].bed});
  }else{
   Object.assign(b,{ci:v('ci'),ciT:v('ciT'),co:v('co'),coT:v('coT'),guest:v('guest'),bed:v('bed'),adults:Math.max(1,+v('ad')||1),kids:Math.max(0,+v('kd')||0),rooms:Math.max(1,+v('rm')||1),type:v('type')});
   if(!b.ci||!b.co||!b.guest||!b.type)return $('err').textContent=tr('eReq');
@@ -331,7 +332,7 @@ function polHtml(b){
  if(isNR(p))return `<div class="pol nr"><b>${tr('secPol')}</b><span class="nrt">${esc(p.toLocaleUpperCase(lang==='vi'?'vi':'en'))}</span></div>`;
  return `<div class="pol"><b>${tr('secPol')}</b>${esc(p)||'–'}</div>`}
 function vInfo(b,ri=0){
- if(b.party){const r=b.rl[ri];return{names:r.guests,guestsTxt:tr('guestsN',r.guests.length),rooms:1,bed:r.bed,type:r.type,roomNo:(ri+1)+' / '+b.rooms,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,n:nightsOf(r.ci,r.co)}}
+ if(b.party){const r=b.rl[ri];return{names:r.guests,guestsTxt:tr('guestsN',+r.pax||r.guests.length),rooms:1,bed:r.bed,type:r.type,roomNo:(ri+1)+' / '+b.rooms,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,n:nightsOf(r.ci,r.co)}}
  return{names:[b.guest],guestsTxt:b.adults+' '+tr('adults',b.adults)+(b.kids?', '+b.kids+' '+tr('kids',b.kids):''),rooms:b.rooms,bed:b.bed,type:b.type,roomNo:null,ci:b.ci,ciT:b.ciT,co:b.co,coT:b.coT,n:nights(b)}}
 const nameTxt=vi=>vi.names.length>1?vi.names.map((n,i)=>(i+1)+'. '+n).join('\n'):vi.names[0];
 function voucher(id,ri=0){
@@ -366,7 +367,8 @@ async function pdf(id,ri=0){
 async function pdfAll(id){
  const b=S.find(x=>x.id===id),btn=$('dla');btn.disabled=true;btn.textContent=tr('dling');
  try{
-  for(let i=0;i<b.rooms;i++)await saveFile(fileName(b,i),buildPdf(b,i).buffer);
+  const all=b.rl.map((r,i)=>i);
+  await saveFile(`[CF] - ${clean(b.hotel)} - ${clean(b.code)} - ${all.length} rooms.pdf`,buildPdf(b,all).buffer);
   toast(tr('dlOk'));
  }catch(e){console.error(e);if(!e||e.code!=='declined')toast(tr('dlErr'))}
  finally{const n=$('dla');if(n){n.disabled=false;n.textContent=tr('dlAll',b.rooms)}}
@@ -392,7 +394,7 @@ function wrap(f,text,sz,mw){
   });
   L.push(cur)});
  return L}
-function buildPdf(b,ri=0){
+function buildPdf(b,riIn=0){
  const {r:FR,b:FB}=fonts(),W=595.28,H=841.89,M=40,CW=W-2*M,BOT=H-100;
  const pages=[];let ops,y;
  const col=c=>[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255).toFixed(3)).join(' ');
@@ -406,6 +408,7 @@ function buildPdf(b,ri=0){
  const dt=d=>d?d.split('-').reverse().join('/'):'–';
  const dtt=(d,t)=>dt(d)+(t?' '+t:'');
  const inc=[b.vat&&tr('vat'),b.bf&&tr('bf')].filter(Boolean).join(', ')||tr('vNone');
+ [].concat(riIn).forEach(ri=>{
  const vi=vInfo(b,ri),nn=vi.n;
  newPage();
  // header
@@ -458,6 +461,7 @@ function buildPdf(b,ri=0){
  ctr(FB,co().name,9.5,'#1b2a30',H-76);
  ctr(FR,tr('fAddrL')+': '+co().addr,8.5,'#5d727a',H-62);
  ctr(FR,tr('fTelL')+': '+CO.tel+' · '+tr('fFaxL')+': '+CO.fax,8.5,'#5d727a',H-49);
+ });
  // ---- assemble PDF objects
  const objs=[null,null,null],enc=new TextEncoder();
  const add=(d,s)=>{objs.push({d,s});return objs.length-1};
