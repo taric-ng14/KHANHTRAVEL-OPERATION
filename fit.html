@@ -37,14 +37,13 @@
 
     <!-- Browser theme -->
     <meta name="theme-color" content="#007F91">
+    <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 
-:root{--bg:#f2f7f9;--panel:#fff;--ink:#16252b;--muted:#5d727a;--line:#d8e4e8;--pri:#00AAC9;--pri-d:#0087a0;--pri-bg:#e3f6fa;--red:#ED1C24;--red-d:#A2161B;--red-bg:#fdeaea;--good:#1b8a4b;--good-bg:#e2f5ea;--warn:#b86e00;--warn-bg:#fff2dc;--on:#fff;
+:root{color-scheme:light;--bg:#f2f7f9;--panel:#fff;--ink:#16252b;--muted:#5d727a;--line:#d8e4e8;--pri:#00AAC9;--pri-d:#0087a0;--pri-bg:#e3f6fa;--red:#ED1C24;--red-d:#A2161B;--red-bg:#fdeaea;--good:#1b8a4b;--good-bg:#e2f5ea;--warn:#b86e00;--warn-bg:#fff2dc;--on:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1e;--panel:#162329;--ink:#e8f2f5;--muted:#9bb2ba;--line:#294049;--pri:#17B7D1;--pri-d:#0e93aa;--pri-bg:#12303a;--red:#ff4b52;--red-d:#ff7a80;--red-bg:#3a1a1c;--good:#4fcf8a;--good-bg:#12311f;--warn:#f0b04a;--warn-bg:#352a12}}
-:root[data-theme="dark"]{--bg:#0e1a1e;--panel:#162329;--ink:#e8f2f5;--muted:#9bb2ba;--line:#294049;--pri:#17B7D1;--pri-d:#0e93aa;--pri-bg:#12303a;--red:#ff4b52;--red-d:#ff7a80;--red-bg:#3a1a1c;--good:#4fcf8a;--good-bg:#12311f;--warn:#f0b04a;--warn-bg:#352a12}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
@@ -167,14 +166,14 @@ const D={vi:{sub:'KHANHTRAVEL · Hệ thống điều hành khách lẻ',navBk:'
 cCode:'Mã đặt chỗ',cHotel:'Khách sạn',cGuest:'Khách',cDates:'CI – CO',cRoom:'Phòng',cPay:'Thanh toán',cAct:'Thao tác',cBd:'Ngày đặt',voucher:'Phiếu XN',payBtn:'Thanh toán',editBtn:'Sửa',delBtn:'Xóa',empty:'Chưa có đặt dịch vụ nào phù hợp.',noData:'Không có dữ liệu.',
 night:n=>'đêm',adt:'NL',chd:'TE',adults:'người lớn',kids:'trẻ em',kT:'Tổng giá trị đặt dịch vụ',kP:'Đã thanh toán',kR:'Còn phải thanh toán',cTot:'Tổng tiền',cPaid:'Đã thanh toán',cRem:'Còn lại',cSt:'Trạng thái',rec:'Ghi nhận',
 mNew:'Tạo đặt dịch vụ',mEdit:'Sửa đặt dịch vụ',close:'Đóng',secH:'Khách sạn',secB:'Đặt chỗ',secInc:'Dịch vụ bao gồm',secPol:'Chính sách hoàn hủy',
-fHotel:'Tên khách sạn *',fTel:'Số điện thoại',fAddr:'Địa chỉ',fBd:'Ngày đặt dịch vụ *',fCode:'Mã đặt chỗ *',fGuest:'Tên khách *',fCi:'Ngày check-in (CI) *',fCo:'Ngày check-out (CO) *',fCiT:'Giờ check-in (CI)',fCoT:'Giờ check-out (CO)',fBed:'Loại phòng *',fAd:'Người lớn',fKd:'Trẻ em',fRm:'Số lượng phòng',fType:'Hạng phòng *',fRate:'Room rate (VNĐ/phòng/đêm) *',vat:'VAT',bf:'Ăn sáng',cancel:'Hủy',save:'Lưu',
+fHotel:'Tên khách sạn *',fTel:'Số điện thoại',fAddr:'Địa chỉ',fBd:'Ngày đặt dịch vụ *',fCode:'Mã đặt chỗ *',fGuest:'Tên khách *',fCi:'Ngày check-in (CI) *',fCo:'Ngày check-out (CO) *',fCiT:'Giờ check-in (CI)',fCoT:'Giờ check-out (CO)',fBed:'Loại phòng *',fAd:'Người lớn',fKd:'Trẻ em',fRm:'Số lượng phòng',fType:'Hạng phòng *',fRate:'Giá tổng (VNĐ) *',vat:'VAT',bf:'Ăn sáng',cancel:'Hủy',save:'Lưu',
 eReq:'Vui lòng nhập đủ các trường có dấu *.',eDate:'Ngày check-out phải sau ngày check-in.',eDup:'Mã đặt chỗ đã tồn tại.',saved:'Đã lưu đặt dịch vụ',
 delT:'Xóa đặt dịch vụ',delQ:'Xóa {0}? Thao tác này không thể hoàn tác.',keep:'Giữ lại',
 pT:'Thanh toán',pHist:'Lịch sử thanh toán',pNone:'Chưa có khoản thanh toán.',pNew:'Ghi nhận khoản mới',pDate:'Ngày',pAmt:'Số tiền (VNĐ)',pMeth:'Hình thức',pNote:'Ghi chú',mBank:'Chuyển khoản',mCash:'Tiền mặt',mCard:'Thẻ',pErr:'Nhập ngày và số tiền hợp lệ.',pOk:'Đã ghi nhận thanh toán',rooms:'phòng',
 vTitle:'PHIẾU XÁC NHẬN ĐẶT PHÒNG',vSub:'Hotel Booking Confirmation',vModal:'Phiếu xác nhận',vHotel:'Tên khách sạn',vAddr:'Địa chỉ',vTel:'Số điện thoại',vGuest:'Tên khách',vCi:'Check-in (CI)',vCo:'Check-out (CO)',vGuests:'Số lượng khách',vRooms:'Số lượng phòng',vType:'Hạng phòng',vBed:'Loại phòng',vInc:'Dịch vụ bao gồm',vNone:'Không bao gồm',vBd:'Ngày đặt dịch vụ',vNote:'Vui lòng xuất trình phiếu này khi nhận phòng.',vIssued:'Ngày xuất phiếu',
 dl:'Tải phiếu PDF',dling:'Đang tạo PDF…',dlNo:'Môi trường này chưa hỗ trợ tải file',dlOk:'Đã tải phiếu xác nhận',dlErr:'Không tạo được PDF, vui lòng thử lại',
 fAddrL:'Địa chỉ',fTelL:'Điện thoại',fFaxL:'Fax',
-fDep:'Đặt cọc (nếu có, VNĐ)',vDep:'Đặt cọc',fNote:'Ghi chú',createP:'+ Tạo Party',mNewP:'Tạo Party',mEditP:'Sửa Party',secR:'Danh sách phòng (mỗi phòng tối đa 3 khách, có lịch CI/CO riêng)',eRoomD:n=>'Phòng '+n+': ngày check-out phải sau ngày check-in.',addRoom:'+ Thêm phòng',roomN:n=>'Phòng '+n,guestK:k=>'Khách '+k,delRoom:'Xóa phòng',eRoom:'Mỗi phòng cần hạng phòng, room rate, ngày CI/CO và ít nhất 1 tên khách.',guestsN:n=>n+' khách',vRoomNo:'Phòng trong Party',vDepP:'Đặt cọc (cả Party)',dlAll:n=>'Tải tất cả ('+n+' phiếu)',due:'Hạn thanh toán',dueSet:'Lưu hạn',dueSaved:'Đã lưu hạn thanh toán',bell:'Thông báo',cal:'Lịch',noNotes:'Không có thông báo nào.',view:'Xem booking',vatOk:'Đã nhận hóa đơn VAT',vatSaved:'Đã ghi nhận hóa đơn VAT',popT:'Nhắc việc cần xử lý',evCi:'Check-in',evCo:'Check-out',evDue:'Hạn thanh toán',noEv:'Không có sự kiện trong ngày này.',
+fDep:'Đặt cọc (nếu có, VNĐ)',vDep:'Đặt cọc',fNote:'Ghi chú',createP:'+ Tạo Party',mNewP:'Tạo Party',mEditP:'Sửa Party',secR:'Danh sách phòng (mỗi phòng tối đa 3 khách, có lịch CI/CO riêng)',eRoomD:n=>'Phòng '+n+': ngày check-out phải sau ngày check-in.',addRoom:'+ Thêm phòng',roomN:n=>'Phòng '+n,guestK:k=>'Khách '+k,delRoom:'Xóa phòng',eRoom:'Mỗi phòng cần hạng phòng, ngày CI/CO và ít nhất 1 tên khách.',dupBtn:'Nhân bản',mDup:'Nhân bản đặt dịch vụ',guestsN:n=>n+' khách',vRoomNo:'Phòng trong Party',vDepP:'Đặt cọc (cả Party)',dlAll:n=>'Tải tất cả ('+n+' phiếu)',due:'Hạn thanh toán',dueSet:'Lưu hạn',dueSaved:'Đã lưu hạn thanh toán',bell:'Thông báo',cal:'Lịch',noNotes:'Không có thông báo nào.',view:'Xem booking',vatOk:'Đã nhận hóa đơn VAT',vatSaved:'Đã ghi nhận hóa đơn VAT',popT:'Nhắc việc cần xử lý',evCi:'Check-in',evCo:'Check-out',evDue:'Hạn thanh toán',noEv:'Không có sự kiện trong ngày này.',
 nVat0:(c,h)=>`Hôm nay là ngày CO của booking <b>${c}</b>. Yêu cầu nhà cung cấp <b>${h}</b> xuất hóa đơn VAT.`,
 nVatN:(c,h,n)=>`Booking <b>${c}</b> đã CO ${n} ngày, chưa ghi nhận hóa đơn VAT. Yêu cầu nhà cung cấp <b>${h}</b> xuất hóa đơn VAT.`,
 nDueO:(c,h,n,m)=>`Booking <b>${c}</b> (${h}) đã quá hạn thanh toán ${n} ngày. Còn lại: <b>${m}</b>.`,
@@ -185,14 +184,14 @@ en:{sub:'KHANHTRAVEL · FIT (individual traveller) operations',navBk:'Bookings',
 cCode:'Booking code',cHotel:'Hotel',cGuest:'Guest',cDates:'CI – CO',cRoom:'Room',cPay:'Payment',cAct:'Actions',cBd:'Booked on',voucher:'Voucher',payBtn:'Payment',editBtn:'Edit',delBtn:'Delete',empty:'No matching bookings.',noData:'No data.',
 night:n=>n>1?'nights':'night',adt:'Adt',chd:'Chd',adults:n=>n>1?'adults':'adult',kids:n=>n>1?'children':'child',kT:'Total booking value',kP:'Paid',kR:'Outstanding',cTot:'Total',cPaid:'Paid',cRem:'Balance',cSt:'Status',rec:'Record',
 mNew:'New booking',mEdit:'Edit booking',close:'Close',secH:'Hotel',secB:'Reservation',secInc:'Inclusions',secPol:'Cancellation policy',
-fHotel:'Hotel name *',fTel:'Phone',fAddr:'Address',fBd:'Booking date *',fCode:'Booking code *',fGuest:'Guest name *',fCi:'Check-in date (CI) *',fCo:'Check-out date (CO) *',fCiT:'Check-in time (CI)',fCoT:'Check-out time (CO)',fBed:'Room type *',fAd:'Adults',fKd:'Children',fRm:'Number of rooms',fType:'Room category *',fRate:'Room rate (VND/room/night) *',vat:'VAT',bf:'Breakfast',cancel:'Cancel',save:'Save',
+fHotel:'Hotel name *',fTel:'Phone',fAddr:'Address',fBd:'Booking date *',fCode:'Booking code *',fGuest:'Guest name *',fCi:'Check-in date (CI) *',fCo:'Check-out date (CO) *',fCiT:'Check-in time (CI)',fCoT:'Check-out time (CO)',fBed:'Room type *',fAd:'Adults',fKd:'Children',fRm:'Number of rooms',fType:'Room category *',fRate:'Total price (VND) *',vat:'VAT',bf:'Breakfast',cancel:'Cancel',save:'Save',
 eReq:'Please fill in all fields marked *.',eDate:'Check-out must be after check-in.',eDup:'Booking code already exists.',saved:'Booking saved',
 delT:'Delete booking',delQ:'Delete {0}? This cannot be undone.',keep:'Keep',
 pT:'Payment',pHist:'Payment history',pNone:'No payments recorded.',pNew:'Record a payment',pDate:'Date',pAmt:'Amount (VND)',pMeth:'Method',pNote:'Note',mBank:'Bank transfer',mCash:'Cash',mCard:'Card',pErr:'Enter a valid date and amount.',pOk:'Payment recorded',rooms:'room(s)',
 vTitle:'HOTEL BOOKING CONFIRMATION',vSub:'Phiếu xác nhận đặt phòng',vModal:'Confirmation voucher',vHotel:'Hotel name',vAddr:'Address',vTel:'Phone',vGuest:'Guest name',vCi:'Check-in (CI)',vCo:'Check-out (CO)',vGuests:'Number of guests',vRooms:'Number of rooms',vType:'Room category',vBed:'Room type',vInc:'Inclusions',vNone:'Not included',vBd:'Booking date',vNote:'Please present this voucher at check-in.',vIssued:'Issued on',
 dl:'Download PDF voucher',dling:'Creating PDF…',dlNo:'File download is not available in this environment',dlOk:'Voucher downloaded',dlErr:'Could not create the PDF, please try again',
 fAddrL:'Address',fTelL:'Tel',fFaxL:'Fax',
-fDep:'Deposit (if any, VND)',vDep:'Deposit',fNote:'Notes',createP:'+ New Party',mNewP:'New Party',mEditP:'Edit Party',secR:'Rooms (up to 3 guests per room, each with its own CI/CO)',eRoomD:n=>'Room '+n+': check-out must be after check-in.',addRoom:'+ Add room',roomN:n=>'Room '+n,guestK:k=>'Guest '+k,delRoom:'Remove room',eRoom:'Each room needs a room category, room rate, CI/CO dates and at least 1 guest name.',guestsN:n=>n+(n>1?' guests':' guest'),vRoomNo:'Party room',vDepP:'Deposit (whole party)',dlAll:n=>'Download all ('+n+' vouchers)',due:'Payment due date',dueSet:'Save due date',dueSaved:'Due date saved',bell:'Notifications',cal:'Calendar',noNotes:'No notifications.',view:'View booking',vatOk:'VAT invoice received',vatSaved:'VAT invoice recorded',popT:'Action required',evCi:'Check-in',evCo:'Check-out',evDue:'Payment due',noEv:'No events on this day.',
+fDep:'Deposit (if any, VND)',vDep:'Deposit',fNote:'Notes',createP:'+ New Party',mNewP:'New Party',mEditP:'Edit Party',secR:'Rooms (up to 3 guests per room, each with its own CI/CO)',eRoomD:n=>'Room '+n+': check-out must be after check-in.',addRoom:'+ Add room',roomN:n=>'Room '+n,guestK:k=>'Guest '+k,delRoom:'Remove room',eRoom:'Each room needs a room category, CI/CO dates and at least 1 guest name.',dupBtn:'Duplicate',mDup:'Duplicate booking',guestsN:n=>n+(n>1?' guests':' guest'),vRoomNo:'Party room',vDepP:'Deposit (whole party)',dlAll:n=>'Download all ('+n+' vouchers)',due:'Payment due date',dueSet:'Save due date',dueSaved:'Due date saved',bell:'Notifications',cal:'Calendar',noNotes:'No notifications.',view:'View booking',vatOk:'VAT invoice received',vatSaved:'VAT invoice recorded',popT:'Action required',evCi:'Check-in',evCo:'Check-out',evDue:'Payment due',noEv:'No events on this day.',
 nVat0:(c,h)=>`Today is the CO date of booking <b>${c}</b>. Please ask the supplier <b>${h}</b> to issue the VAT invoice.`,
 nVatN:(c,h,n)=>`Booking <b>${c}</b> checked out ${n} day(s) ago and no VAT invoice is recorded. Please ask the supplier <b>${h}</b> to issue the VAT invoice.`,
 nDueO:(c,h,n,m)=>`Booking <b>${c}</b> (${h}) is ${n} day(s) past its payment due date. Balance: <b>${m}</b>.`,
@@ -213,11 +212,12 @@ function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=n
  {id:1,bd:'2026-10-01',hotel:'Vinpearl Resort & Spa Phú Quốc',addr:'Bãi Dài, Gành Dầu, Phú Quốc, Kiên Giang',tel:'0297 3 636 666',code:'KT-261001-001',guest:'NGUYEN VAN AN',ci:'2026-10-20',ciT:'14:00',co:'2026-10-23',coT:'12:00',bed:'Double',adults:2,kids:1,rooms:1,type:'Deluxe Ocean View',rate:2800000,dep:3000000,vat:true,bf:true,pol:P,note:'Khách yêu cầu phòng tầng cao, gần thang máy.',due:'2026-10-06',pays:[{d:'2026-10-05',a:3000000,m:'mBank',n:'30%'}]},
  {id:3,bd:'2026-10-04',hotel:'Melia Hanoi',addr:'44B Lý Thường Kiệt, Hoàn Kiếm, Hà Nội',tel:'024 3934 3343',code:'PARTY-261115',guest:'LE MINH TUAN',ci:'2026-11-15',ciT:'14:00',co:'2026-11-18',coT:'12:00',bed:'Twin',adults:5,kids:0,rooms:2,type:'Deluxe',rate:0,party:true,rl:[{type:'Deluxe',bed:'Twin',rate:2200000,ci:'2026-11-15',ciT:'14:00',co:'2026-11-17',coT:'12:00',guests:['LE MINH TUAN','PHAM THU HA']},{type:'Deluxe',bed:'Double',rate:2200000,ci:'2026-11-16',ciT:'14:00',co:'2026-11-18',coT:'12:00',guests:['NGUYEN DUC ANH','TRAN MY LINH','NGUYEN BAO AN']}],vat:true,bf:true,pol:P,due:'2026-11-10',pays:[]},
  {id:2,bd:'2026-10-03',hotel:'Khách sạn Mường Thanh Luxury Đà Nẵng',addr:'270 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng',tel:'0236 3 928 888',code:'KT-261003-002',guest:'TRAN THI BICH',ci:'2026-11-02',ciT:'14:00',co:'2026-11-04',coT:'12:00',bed:'Twin',adults:2,kids:0,rooms:1,type:'Superior',rate:1500000,vat:true,bf:false,pol:P,due:'2026-10-20',pays:[]}]}
- S.forEach(b=>{b.bd=b.bd||'';b.ciT=b.ciT||'';b.coT=b.coT||'';b.bed=b.bed||'';b.due=b.due||'';b.dep=+b.dep||0;b.note=b.note||'';b.party=!!b.party&&Array.isArray(b.rl);if(!b.party)b.rl=null;else b.rl.forEach(r=>{r.ci=r.ci||b.ci;r.ciT=r.ciT||b.ciT||'14:00';r.co=r.co||b.co;r.coT=r.coT||b.coT||'12:00'});b.vatDone=!!b.vatDone;b.pays=b.pays||[]})}
+ S.forEach(b=>{b.bd=b.bd||'';b.ciT=b.ciT||'';b.coT=b.coT||'';b.bed=b.bed||'';b.due=b.due||'';b.dep=+b.dep||0;b.note=b.note||'';b.party=!!b.party&&Array.isArray(b.rl);if(!b.party)b.rl=null;else b.rl.forEach(r=>{r.ci=r.ci||b.ci;r.ciT=r.ciT||b.ciT||'14:00';r.co=r.co||b.co;r.coT=r.coT||b.coT||'12:00'});b.vatDone=!!b.vatDone;b.pays=b.pays||[];if(b.price==null||b.price==='')b.price=legacyTotal(b)})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const nightsOf=(a,z)=>Math.max(1,Math.round((new Date(z)-new Date(a))/864e5)||1);
 const nights=b=>nightsOf(b.ci,b.co);
-const total=b=>b.party?b.rl.reduce((x,r)=>x+(+r.rate||0)*nightsOf(r.ci,r.co),0):b.rate*b.rooms*nights(b);
+const legacyTotal=b=>b.party?b.rl.reduce((x,r)=>x+(+r.rate||0)*nightsOf(r.ci,r.co),0):(+b.rate||0)*b.rooms*nights(b);
+const total=b=>+b.price||0;
 const bedSum=b=>{const m={};(b.rl||[]).forEach(r=>m[r.bed]=(m[r.bed]||0)+1);return Object.entries(m).map(([k,n])=>k+' ×'+n).join(', ')};
 const paid=b=>b.pays.reduce((s,p)=>s+p.a,0);
 function st(b){const t=total(b),p=paid(b);return p<=0?['un',tr('un')]:p<t?['pa',tr('pa')]:['ok',tr('ok')]}
@@ -233,7 +233,7 @@ function applyLang(){
 function tab(v){view=v;$('n-bk').classList.toggle('on',v==='bk');$('n-pay').classList.toggle('on',v==='pay');render()}
 function list(){const k=q.trim().toLowerCase();return S.filter(b=>(!k||[b.hotel,b.code,b.guest,...(b.party?b.rl.flatMap(r=>r.guests):[])].join(' ').toLowerCase().includes(k))&&(!flt||st(b)[0]===flt))}
 const opts=a=>`<option value="">${a}</option><option value="un">${tr('un')}</option><option value="pa">${tr('pa')}</option><option value="ok">${tr('ok')}</option>`;
-const BEDS=['Twin','Double','Triple','Family'];
+const BEDS=['Single','Twin','Double','Triple','Family','Connecting'];
 const dt=(d,t)=>dmy(d)+(t?' '+t:'');
 const isNR=p=>/khong hoan huy|non[- ]?refundable/.test(String(p).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,''));
 const gl=b=>b.party?`${b.rooms} ${tr('rooms')} · ${tr('guestsN',b.adults)}`:`${b.adults} ${tr('adt')}${b.kids?', '+b.kids+' '+tr('chd'):''}`;
@@ -241,7 +241,7 @@ function render(){
  const rows=list();let h='';
  if(view==='bk'){
   h+=`<div class="bar"><input type="search" id="q" placeholder="${esc(tr('search'))}" value="${esc(q)}" aria-label="${esc(tr('search'))}"><select id="fl">${opts(tr('allSt'))}</select><span class="sp"></span><button class="btn ghost" onclick="edit(0,true)">${tr('createP')}</button><button class="btn" onclick="edit()">${tr('create')}</button></div>`;
-  h+=rows.length?`<div class="tw"><table class="t"><thead><tr><th>${tr('cCode')}</th><th>${tr('cBd')}</th><th>${tr('cHotel')}</th><th>${tr('cGuest')}</th><th>${tr('cDates')}</th><th>${tr('cRoom')}</th><th>${tr('cPay')}</th><th>${tr('cAct')}</th></tr></thead><tbody>${rows.map(b=>{const s=st(b);return `<tr><td><b>${esc(b.code)}</b></td><td>${dmy(b.bd)}</td><td><b>${esc(b.hotel)}</b><small>${esc(b.addr)}</small></td><td>${esc(b.guest)}${b.party?' <span class="tag pa">Party</span>':''}<small>${gl(b)}</small></td><td>${dt(b.ci,b.ciT)} –<br>${dt(b.co,b.coT)}<small>${b.party?'':nights(b)+' '+tr('night',nights(b))}</small></td><td>${b.party?b.rooms+' '+tr('rooms')+' (Party)':b.rooms+' × '+esc(b.type)}<small>${b.party?esc(bedSum(b)):esc(b.bed)}</small></td><td><span class="tag ${s[0]}">${s[1]}</span><small>${vnd(total(b))}</small></td><td><div class="act"><button class="btn sm" onclick="voucher(${b.id})">${tr('voucher')}</button><button class="btn sm ghost" onclick="payM(${b.id})">${tr('payBtn')}</button><button class="btn sm ghost" onclick="edit(${b.id})">${tr('editBtn')}</button><button class="btn sm red" onclick="del(${b.id})">${tr('delBtn')}</button></div></td></tr>`}).join('')}</tbody></table></div>`:`<div class="tw"><div class="empty">${tr('empty')}</div></div>`;
+  h+=rows.length?`<div class="tw"><table class="t"><thead><tr><th>${tr('cCode')}</th><th>${tr('cBd')}</th><th>${tr('cHotel')}</th><th>${tr('cGuest')}</th><th>${tr('cDates')}</th><th>${tr('cRoom')}</th><th>${tr('cPay')}</th><th>${tr('cAct')}</th></tr></thead><tbody>${rows.map(b=>{const s=st(b);return `<tr><td><b>${esc(b.code)}</b></td><td>${dmy(b.bd)}</td><td><b>${esc(b.hotel)}</b><small>${esc(b.addr)}</small></td><td>${esc(b.guest)}${b.party?' <span class="tag pa">Party</span>':''}<small>${gl(b)}</small></td><td>${dt(b.ci,b.ciT)} –<br>${dt(b.co,b.coT)}<small>${b.party?'':nights(b)+' '+tr('night',nights(b))}</small></td><td>${b.party?b.rooms+' '+tr('rooms')+' (Party)':b.rooms+' × '+esc(b.type)}<small>${b.party?esc(bedSum(b)):esc(b.bed)}</small></td><td><span class="tag ${s[0]}">${s[1]}</span><small>${vnd(total(b))}</small></td><td><div class="act"><button class="btn sm" onclick="voucher(${b.id})">${tr('voucher')}</button><button class="btn sm ghost" onclick="payM(${b.id})">${tr('payBtn')}</button><button class="btn sm ghost" onclick="edit(${b.id})">${tr('editBtn')}</button><button class="btn sm ghost" onclick="edit(${b.id},0,1)">${tr('dupBtn')}</button><button class="btn sm red" onclick="del(${b.id})">${tr('delBtn')}</button></div></td></tr>`}).join('')}</tbody></table></div>`:`<div class="tw"><div class="empty">${tr('empty')}</div></div>`;
  }else{
   const T=S.reduce((s,b)=>s+total(b),0),P=S.reduce((s,b)=>s+paid(b),0);
   h+=`<div class="cards"><div class="kpi"><span>${tr('kT')}</span><strong>${vnd(T)}</strong></div><div class="kpi g"><span>${tr('kP')}</span><strong>${vnd(P)}</strong></div><div class="kpi r"><span>${tr('kR')}</span><strong>${vnd(Math.max(0,T-P))}</strong></div></div>`;
@@ -260,11 +260,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close_()});
 const fld=(l,id,v,t='text',x='')=>`<div class="f"><label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${x}></div>`;
 const xb=()=>`<button class="x" onclick="close_()" aria-label="${esc(tr('close'))}">×</button>`;
 let fr=[],fParty=false;
-const newRoom=(p)=>({type:'',bed:'Double',rate:'',ci:p?p.ci:'',ciT:p?p.ciT:'14:00',co:p?p.co:'',coT:p?p.coT:'12:00',guests:['','','']});
+const newRoom=(p)=>({type:'',bed:'Double',ci:p?p.ci:'',ciT:p?p.ciT:'14:00',co:p?p.co:'',coT:p?p.coT:'12:00',guests:['','','']});
 function roomsHtml(){return fr.map((r,i)=>{const L=k=>esc(tr('roomN',i+1)+' - '+k);return `<div class="rc"><div class="rh"><b>${tr('roomN',i+1)}</b>${fr.length>1?`<button class="btn sm red" type="button" onclick="rmRoom(${i})">${tr('delRoom')}</button>`:''}</div>
  <div class="g2"><div class="f"><label>${tr('fType')}</label><input value="${esc(r.type)}" aria-label="${L(tr('fType'))}" oninput="rI(${i},'type',this.value)"></div>
  <div class="f"><label>${tr('fBed')}</label><select aria-label="${L(tr('fBed'))}" onchange="rI(${i},'bed',this.value)">${BEDS.map(x=>`<option ${x===r.bed?'selected':''}>${x}</option>`).join('')}</select></div>
- <div class="f"><label>${tr('fRate')}</label><input type="number" min="0" step="1000" value="${esc(r.rate)}" aria-label="${L(tr('fRate'))}" oninput="rI(${i},'rate',this.value)"></div></div>
+</div>
  <div class="g2" style="margin-top:8px"><div class="f"><label>${tr('fCi')}</label><input type="date" value="${esc(r.ci)}" aria-label="${L(tr('fCi'))}" oninput="rI(${i},'ci',this.value)"></div>
  <div class="f"><label>${tr('fCiT')}</label><input type="time" value="${esc(r.ciT)}" aria-label="${L(tr('fCiT'))}" oninput="rI(${i},'ciT',this.value)"></div>
  <div class="f"><label>${tr('fCo')}</label><input type="date" value="${esc(r.co)}" aria-label="${L(tr('fCo'))}" oninput="rI(${i},'co',this.value)"></div>
@@ -274,35 +274,36 @@ const rI=(i,k,v)=>{fr[i][k]=v},rG=(i,k,v)=>{fr[i].guests[k]=v};
 const redrawRooms=()=>{$('rooms').innerHTML=roomsHtml()};
 function addRoom(){fr.push(newRoom(fr[fr.length-1]));redrawRooms()}
 function rmRoom(i){fr.splice(i,1);redrawRooms()}
-function edit(id,asParty){
- const b=S.find(x=>x.id===id)||{bd:today(),hotel:'',addr:'',tel:'',code:'KT-'+today().slice(2).replace(/-/g,'')+'-'+String(S.length+1).padStart(3,'0'),guest:'',ci:'',ciT:'14:00',co:'',coT:'12:00',bed:'Double',adults:2,kids:0,rooms:1,type:'',rate:'',due:'',dep:'',note:lang==='vi'?'Quý khách vui lòng mang theo giấy tờ tùy thân (CCCD/Hộ chiếu) khi nhận phòng.':'Please bring your ID (national ID card/passport) when checking in.',vat:true,bf:true,pol:tr('pol'),party:false,rl:null};
+const newCode=()=>'KT-'+today().slice(2).replace(/-/g,'')+'-'+String(S.length+1).padStart(3,'0');
+function edit(id,asParty,dup){
+ const src=S.find(x=>x.id===id),b=src?(dup?{...src,code:newCode(),bd:today()}:src):{bd:today(),hotel:'',addr:'',tel:'',code:newCode(),guest:'',ci:'',ciT:'14:00',co:'',coT:'12:00',bed:'Double',adults:2,kids:0,rooms:1,type:'',price:'',due:'',dep:'',note:lang==='vi'?'Quý khách vui lòng mang theo giấy tờ tùy thân (CCCD/Hộ chiếu) khi nhận phòng.':'Please bring your ID (national ID card/passport) when checking in.',vat:true,bf:true,pol:tr('pol'),party:false,rl:null};
  fParty=!!(b.party||asParty);
- fr=fParty?(b.party&&b.rl?b.rl.map(r=>({type:r.type,bed:r.bed,rate:r.rate,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:[...r.guests,'','',''].slice(0,3)})):[newRoom()]):[];
+ fr=fParty?(b.party&&b.rl?b.rl.map(r=>({type:r.type,bed:r.bed,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:[...r.guests,'','',''].slice(0,3)})):[newRoom()]):[];
  const dates=fParty?'':`${fld(tr('fCi'),'f_ci',b.ci,'date')}${fld(tr('fCiT'),'f_ciT',b.ciT,'time')}${fld(tr('fCo'),'f_co',b.co,'date')}${fld(tr('fCoT'),'f_coT',b.coT,'time')}`;
- const single=fParty?'':`<div class="g2" style="margin-top:12px">${fld(tr('fGuest'),'f_guest',b.guest)}${fld(tr('fAd'),'f_ad',b.adults,'number','min="1"')}${fld(tr('fKd'),'f_kd',b.kids,'number','min="0"')}${fld(tr('fRm'),'f_rm',b.rooms,'number','min="1"')}<div class="f"><label for="f_bed">${tr('fBed')}</label><select id="f_bed">${BEDS.map(x=>`<option ${x===(b.bed||'Double')?'selected':''}>${x}</option>`).join('')}</select></div>${fld(tr('fType'),'f_type',b.type)}${fld(tr('fRate'),'f_rate',b.rate,'number','min="0" step="1000"')}</div>`;
- open_(`<div class="mh"><h2>${fParty?(id?tr('mEditP'):tr('mNewP')):(id?tr('mEdit'):tr('mNew'))}</h2>${xb()}</div><div class="mb">
+ const single=fParty?'':`<div class="g2" style="margin-top:12px">${fld(tr('fGuest'),'f_guest',b.guest)}${fld(tr('fAd'),'f_ad',b.adults,'number','min="1"')}${fld(tr('fKd'),'f_kd',b.kids,'number','min="0"')}${fld(tr('fRm'),'f_rm',b.rooms,'number','min="1"')}<div class="f"><label for="f_bed">${tr('fBed')}</label><select id="f_bed">${BEDS.map(x=>`<option ${x===(b.bed||'Double')?'selected':''}>${x}</option>`).join('')}</select></div>${fld(tr('fType'),'f_type',b.type)}</div>`;
+ open_(`<div class="mh"><h2>${dup?tr('mDup'):fParty?(id?tr('mEditP'):tr('mNewP')):(id?tr('mEdit'):tr('mNew'))}</h2>${xb()}</div><div class="mb">
  <div class="sec">${tr('secH')}</div><div class="g2">${fld(tr('fHotel'),'f_hotel',b.hotel)}${fld(tr('fTel'),'f_tel',b.tel,'tel')}<div class="f w">${fld(tr('fAddr'),'f_addr',b.addr)}</div></div>
- <div class="sec">${tr('secB')}</div><div class="g2">${fld(tr('fBd'),'f_bd',b.bd,'date')}${fld(tr('fCode'),'f_code',b.code)}${dates}${fld(tr('due'),'f_due',b.due,'date')}${fld(tr('fDep'),'f_dep',b.dep||'','number','min="0" step="1000"')}</div>
+ <div class="sec">${tr('secB')}</div><div class="g2">${fld(tr('fBd'),'f_bd',b.bd,'date')}${fld(tr('fCode'),'f_code',b.code)}${dates}${fld(tr('fRate'),'f_price',b.price,'number','min="0" step="1000"')}${fld(tr('due'),'f_due',b.due,'date')}${fld(tr('fDep'),'f_dep',b.dep||'','number','min="0" step="1000"')}</div>
  ${single}${fParty?`<div class="sec">${tr('secR')}</div><div id="rooms">${roomsHtml()}</div>`:''}
  <div class="sec">${tr('secInc')}</div><div class="ck"><label><input type="checkbox" id="f_vat" ${b.vat?'checked':''}>${tr('vat')}</label><label><input type="checkbox" id="f_bf" ${b.bf?'checked':''}>${tr('bf')}</label></div>
  <div class="sec">${tr('secPol')}</div><div class="f"><textarea id="f_pol" rows="4" aria-label="${esc(tr('secPol'))}">${esc(b.pol)}</textarea></div>
  <div class="sec">${tr('fNote')}</div><div class="f"><textarea id="f_note" rows="3" aria-label="${esc(tr('fNote'))}">${esc(b.note)}</textarea></div><p id="err" role="alert" style="color:var(--red-d);margin:8px 0 0"></p></div>
- <div class="mf"><button class="btn ghost" onclick="close_()">${tr('cancel')}</button><button class="btn" onclick="submit(${id||0})">${tr('save')}</button></div>`)
+ <div class="mf"><button class="btn ghost" onclick="close_()">${tr('cancel')}</button><button class="btn" onclick="submit(${dup?0:id||0})">${tr('save')}</button></div>`)
 }
 function submit(id){
  const v=k=>$('f_'+k).value.trim(),party=fParty;
- const b={id:id||Date.now(),bd:v('bd'),hotel:v('hotel'),addr:v('addr'),tel:v('tel'),code:v('code'),due:v('due'),dep:Math.max(0,+v('dep')||0),vat:$('f_vat').checked,bf:$('f_bf').checked,pol:$('f_pol').value.trim(),note:$('f_note').value.trim(),pays:[],party,rl:null};
- if(!b.bd||!b.hotel||!b.code)return $('err').textContent=tr('eReq');
+ const b={id:id||Date.now(),bd:v('bd'),hotel:v('hotel'),addr:v('addr'),tel:v('tel'),code:v('code'),due:v('due'),dep:Math.max(0,+v('dep')||0),vat:$('f_vat').checked,bf:$('f_bf').checked,pol:$('f_pol').value.trim(),note:$('f_note').value.trim(),price:+v('price'),pays:[],party,rl:null};
+ if(!b.bd||!b.hotel||!b.code||v('price')===''||!(b.price>=0))return $('err').textContent=tr('eReq');
  if(party){
-  const rl=fr.map(r=>({type:String(r.type).trim(),bed:r.bed,rate:+r.rate,ok:String(r.rate).trim()!=='',ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:r.guests.map(g=>g.trim()).filter(Boolean)}));
-  if(!rl.length||rl.some(r=>!r.type||!r.ok||!(r.rate>=0)||!r.guests.length||!r.ci||!r.co))return $('err').textContent=tr('eRoom');
+  const rl=fr.map(r=>({type:String(r.type).trim(),bed:r.bed,ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:r.guests.map(g=>g.trim()).filter(Boolean)}));
+  if(!rl.length||rl.some(r=>!r.type||!r.guests.length||!r.ci||!r.co))return $('err').textContent=tr('eRoom');
   const bad=rl.findIndex(r=>r.co<=r.ci);if(bad>=0)return $('err').textContent=tr('eRoomD',bad+1);
-  b.rl=rl.map(({type,bed,rate,ci,ciT,co,coT,guests})=>({type,bed,rate,ci,ciT,co,coT,guests}));
+  b.rl=rl;
   const f=b.rl.reduce((m,r)=>r.ci<m.ci?r:m),l=b.rl.reduce((m,r)=>r.co>m.co?r:m);
-  Object.assign(b,{ci:f.ci,ciT:f.ciT,co:l.co,coT:l.coT,guest:b.rl[0].guests[0],rooms:b.rl.length,adults:b.rl.reduce((x,r)=>x+r.guests.length,0),kids:0,type:b.rl[0].type,bed:b.rl[0].bed,rate:0});
+  Object.assign(b,{ci:f.ci,ciT:f.ciT,co:l.co,coT:l.coT,guest:b.rl[0].guests[0],rooms:b.rl.length,adults:b.rl.reduce((x,r)=>x+r.guests.length,0),kids:0,type:b.rl[0].type,bed:b.rl[0].bed});
  }else{
-  Object.assign(b,{ci:v('ci'),ciT:v('ciT'),co:v('co'),coT:v('coT'),guest:v('guest'),bed:v('bed'),adults:Math.max(1,+v('ad')||1),kids:Math.max(0,+v('kd')||0),rooms:Math.max(1,+v('rm')||1),type:v('type'),rate:+v('rate')});
-  if(!b.ci||!b.co||!b.guest||!b.type||v('rate')===''||!(b.rate>=0))return $('err').textContent=tr('eReq');
+  Object.assign(b,{ci:v('ci'),ciT:v('ciT'),co:v('co'),coT:v('coT'),guest:v('guest'),bed:v('bed'),adults:Math.max(1,+v('ad')||1),kids:Math.max(0,+v('kd')||0),rooms:Math.max(1,+v('rm')||1),type:v('type')});
+  if(!b.ci||!b.co||!b.guest||!b.type)return $('err').textContent=tr('eReq');
   if(b.co<=b.ci)return $('err').textContent=tr('eDate');
  }
  const o=S.find(x=>x.id===b.id);
@@ -314,7 +315,7 @@ function payM(id){
  const b=S.find(x=>x.id===id),t=total(b),p=paid(b),r=Math.max(0,t-p),s=st(b);
  open_(`<div class="mh"><h2>${tr('pT')} · ${esc(b.code)}</h2>${xb()}</div><div class="mb">
  <div class="sum"><div>${tr('cTot')}<br><b>${vnd(t)}</b></div><div>${tr('cPaid')}<br><b>${vnd(p)}</b></div><div>${tr('cRem')}<br><b>${vnd(r)}</b></div><div>${tr('cSt')}<br><span class="tag ${s[0]}">${s[1]}</span></div></div>
- <small style="color:var(--muted)">${esc(b.hotel)} · ${esc(b.guest)} · ${b.rooms} ${tr('rooms')}${b.party?'':' × '+nights(b)+' '+tr('night',nights(b))}${b.party?'':' × '+vnd(b.rate)}</small>
+ <small style="color:var(--muted)">${esc(b.hotel)} · ${esc(b.guest)} · ${b.rooms} ${tr('rooms')}${b.party?'':' × '+nights(b)+' '+tr('night',nights(b))}</small>
  <div class="g2" style="margin-top:12px">${fld(tr('due'),'p_due',b.due,'date')}<div class="f" style="align-self:end"><button class="btn ghost" onclick="setDue(${id})">${tr('dueSet')}</button></div></div>
  <div class="sec" style="margin-top:14px">${tr('pHist')}</div>
  ${b.pays.length?`<table class="pl">${b.pays.map((x,i)=>`<tr><td>${dmy(x.d)} · ${esc(mLbl(x.m))}<br><small style="color:var(--muted)">${esc(x.n)}</small></td><td><b>${vnd(x.a)}</b></td><td style="width:50px"><button class="btn sm red" onclick="rmPay(${id},${i})" aria-label="${esc(tr('delBtn'))}">×</button></td></tr>`).join('')}</table>`:`<div style="color:var(--muted)">${tr('pNone')}</div>`}
