@@ -233,6 +233,7 @@ function applyLang(){
 function tab(v){view=v;$('n-bk').classList.toggle('on',v==='bk');$('n-pay').classList.toggle('on',v==='pay');render()}
 function list(){const k=q.trim().toLowerCase();return S.filter(b=>(!k||[b.hotel,b.code,b.guest,...(b.party?b.rl.flatMap(r=>r.guests):[])].join(' ').toLowerCase().includes(k))&&(!flt||st(b)[0]===flt))}
 const opts=a=>`<option value="">${a}</option><option value="un">${tr('un')}</option><option value="pa">${tr('pa')}</option><option value="ok">${tr('ok')}</option>`;
+const bedQty=b=>{const m={},a=String(b.bed||'').split(', ').filter(Boolean);a.forEach(x=>{const k=x.replace(/ ×\d+$/,'');m[k]=+(x.match(/×(\d+)$/)||[])[1]||(a.length===1?b.rooms||1:1)});return m};
 const BEDS=['Single','Twin','Double','Triple','Family','Connecting'];
 const dt=(d,t)=>dmy(d)+(t?' '+t:'');
 const isNR=p=>/khong hoan huy|non[- ]?refundable/.test(String(p).toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,''));
@@ -280,7 +281,7 @@ function edit(id,asParty,dup){
  fParty=!!(b.party||asParty);
  fr=fParty?(b.party&&b.rl?b.rl.map(r=>({type:r.type,bed:r.bed,pax:r.pax||'',ci:r.ci,ciT:r.ciT,co:r.co,coT:r.coT,guests:[...r.guests,'','',''].slice(0,3)})):[newRoom()]):[];
  const dates=fParty?'':`${fld(tr('fCi'),'f_ci',b.ci,'date')}${fld(tr('fCiT'),'f_ciT',b.ciT,'time')}${fld(tr('fCo'),'f_co',b.co,'date')}${fld(tr('fCoT'),'f_coT',b.coT,'time')}`;
- const single=fParty?'':`<div class="g2" style="margin-top:12px">${fld(tr('fGuest'),'f_guest',b.guest)}${fld(tr('fAd'),'f_ad',b.adults,'number','min="1"')}${fld(tr('fKd'),'f_kd',b.kids,'number','min="0"')}${fld(tr('fRm'),'f_rm',b.rooms,'number','min="1"')}<fieldset class="f w" style="border:0;padding:0;margin:0"><legend style="padding:0">${tr('fBed')}</legend><div class="ck" id="f_bed">${BEDS.map(x=>`<label><input type="checkbox" value="${x}" ${(b.bed||'Double').split(', ').includes(x)?'checked':''}>${x}</label>`).join('')}</div></fieldset>${fld(tr('fType'),'f_type',b.type)}</div>`;
+ const single=fParty?'':`<div class="g2" style="margin-top:12px">${fld(tr('fGuest'),'f_guest',b.guest)}${fld(tr('fAd'),'f_ad',b.adults,'number','min="1"')}${fld(tr('fKd'),'f_kd',b.kids,'number','min="0"')}<fieldset class="f w" style="border:0;padding:0;margin:0"><legend style="padding:0">${tr('fBed')}</legend><div class="ck" id="f_bed">${(q=>BEDS.map(x=>`<label><input type="checkbox" value="${x}" ${q[x]?'checked':''} onchange="this.parentNode.querySelector('[type=number]').value=this.checked?1:''">${x}<input type="number" min="1" value="${q[x]||''}" aria-label="${esc(tr('fRm')+' '+x)}" style="width:64px" oninput="this.parentNode.firstChild.checked=+this.value>0"></label>`).join(''))(b.bed?bedQty(b):{Double:1})}</div></fieldset>${fld(tr('fType'),'f_type',b.type)}</div>`;
  open_(`<div class="mh"><h2>${dup?tr('mDup'):fParty?(id?tr('mEditP'):tr('mNewP')):(id?tr('mEdit'):tr('mNew'))}</h2>${xb()}</div><div class="mb">
  <div class="sec">${tr('secH')}</div><div class="g2">${fld(tr('fHotel'),'f_hotel',b.hotel)}${fld(tr('fTel'),'f_tel',b.tel,'tel')}<div class="f w">${fld(tr('fAddr'),'f_addr',b.addr)}</div></div>
  <div class="sec">${tr('secB')}</div><div class="g2">${fld(tr('fBd'),'f_bd',b.bd,'date')}${fld(tr('fCode'),'f_code',b.code)}${dates}${fld(tr('fRate'),'f_price',b.price,'number','min="0" step="1000"')}${fld(tr('due'),'f_due',b.due,'date')}${fld(tr('fDep'),'f_dep',b.dep||'','number','min="0" step="1000"')}</div>
@@ -303,7 +304,8 @@ function submit(id){
   const f=b.rl.reduce((m,r)=>r.ci<m.ci?r:m),l=b.rl.reduce((m,r)=>r.co>m.co?r:m);
   Object.assign(b,{ci:f.ci,ciT:f.ciT,co:l.co,coT:l.coT,guest:b.rl[0].guests[0],rooms:b.rl.length,adults:b.rl.reduce((x,r)=>x+r.pax,0),kids:0,type:b.rl[0].type,bed:b.rl[0].bed});
  }else{
-  Object.assign(b,{ci:v('ci'),ciT:v('ciT'),co:v('co'),coT:v('coT'),guest:v('guest'),bed:[...$('f_bed').querySelectorAll('input:checked')].map(x=>x.value).join(', '),adults:Math.max(1,+v('ad')||1),kids:Math.max(0,+v('kd')||0),rooms:Math.max(1,+v('rm')||1),type:v('type')});
+  Object.assign(b,{ci:v('ci'),ciT:v('ciT'),co:v('co'),coT:v('coT'),guest:v('guest'),bed:[...$('f_bed').querySelectorAll('input:checked')].map(x=>x.value+' ×'+Math.max(1,+x.parentNode.querySelector('[type=number]').value||1)).join(', '),adults:Math.max(1,+v('ad')||1),kids:Math.max(0,+v('kd')||0),type:v('type')});
+  b.rooms=Object.values(bedQty(b)).reduce((x,n)=>x+n,0)||1;
   if(!b.ci||!b.co||!b.guest||!b.type||!b.bed)return $('err').textContent=tr('eReq');
   if(b.co<=b.ci)return $('err').textContent=tr('eDate');
  }
